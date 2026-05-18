@@ -1,0 +1,158 @@
+=======================================================
+  SIMPLE CLINIC MANAGEMENT SYSTEM
+  C# .NET WinForms + MySQL
+  Complete Setup Guide
+=======================================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 1 — INSTALL PREREQUISITES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Visual Studio 2022 (Community is free)
+   ✅ Make sure ".NET desktop development" workload is checked during install
+
+2. MySQL Server + MySQL Workbench
+   Download: https://dev.mysql.com/downloads/mysql/
+   Or use XAMPP which includes MySQL: https://www.apachefriends.org/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 2 — SET UP THE DATABASE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Open MySQL Workbench (or phpMyAdmin)
+2. Open the file: clinic_db.sql
+3. Run the entire script (Ctrl+Shift+Enter in Workbench)
+4. You should see the "clinic_db" database created with all tables
+
+Default login accounts created:
+  Admin:        username=admin          password=admin123
+  Receptionist: username=receptionist1  password=recept123
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 3 — CREATE THE VISUAL STUDIO PROJECT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Open Visual Studio 2022
+2. Click "Create a new project"
+3. Search for "Windows Forms App" (C#) — pick the one WITHOUT ".NET Framework"
+4. Name it: ClinicSystem
+5. Framework: .NET 8.0 (or 6/7, any works)
+6. Click Create
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 4 — ADD MySql.Data NuGet PACKAGE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. In Solution Explorer, right-click the project → "Manage NuGet Packages"
+2. Click "Browse" tab
+3. Search: MySql.Data
+4. Install version 8.x by Oracle
+5. Accept the license
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 5 — ADD THE SOURCE CODE FILES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Create these folders inside your project (right-click project → Add → New Folder):
+  📁 Models
+  📁 DAL
+  📁 Helpers
+  📁 Forms
+
+Then copy each .cs file into the matching folder:
+
+  Helpers/
+    DBHelper.cs
+    SessionHelper.cs
+
+  Models/
+    Models.cs
+
+  DAL/
+    PatientUserDAL.cs
+    DoctorAppointmentDAL.cs
+    BillingDAL.cs
+
+  Forms/
+    LoginForm.cs
+    MainForm.cs
+    PatientForm.cs
+    DoctorForm.cs
+    AppointmentForm.cs
+    BillingForm.cs
+    ReportForm.cs
+    UserForm.cs
+
+  Program.cs  ← replace the existing one
+
+HOW TO ADD A FILE:
+  Right-click the folder → Add → Existing Item → select the .cs file
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 6 — CONFIGURE DATABASE CONNECTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Open: Helpers/DBHelper.cs
+
+Change this line to match YOUR MySQL setup:
+  "Server=localhost;Database=clinic_db;Uid=root;Pwd=;"
+                                                  ↑
+                                  Put your MySQL password here
+                                  (leave blank if no password)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 7 — DELETE THE DEFAULT Form1.cs
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Visual Studio creates a default Form1.cs — delete it:
+  Right-click Form1.cs → Delete
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 8 — BUILD AND RUN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Press F5 or click the ▶ Start button.
+The Login screen should appear!
+
+Login with:  admin / admin123
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SYSTEM FEATURES OVERVIEW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+MEMBER 1 — Login + Patients + User Management
+  ✅ Login form with role-based access
+  ✅ Patient CRUD (Add / Edit / Delete / Search)
+  ✅ User management (Admin only)
+
+MEMBER 2 — Doctors + Appointments
+  ✅ Doctor CRUD (Admin only)
+  ✅ Appointment booking
+  ✅ Status tracking: Pending → Done / Cancelled
+  ✅ Color-coded rows (green = Done, red = Cancelled)
+
+MEMBER 3 — Billing + Reports
+  ✅ Billing creation from Done appointments
+  ✅ Consultation fee + other charges + discount = total
+  ✅ Mark as Paid / Unpaid
+  ✅ Daily Appointments Report
+  ✅ Revenue Summary with date range
+  ✅ Print preview (built-in)
+
+ROLE-BASED ACCESS:
+  Admin        → Can access everything including Doctors & Users menus
+  Receptionist → Can access Patients, Appointments, Billing, Reports
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+COMMON ERRORS & FIXES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ "Unable to connect to MySQL"
+   → Check if MySQL service is running (XAMPP: click Start on MySQL)
+   → Check DBHelper.cs password
+
+❌ "Table doesn't exist"
+   → Re-run clinic_db.sql in MySQL Workbench
+
+❌ "Namespace not found"
+   → Make sure all files have the correct namespace: ClinicSystem.Forms / ClinicSystem.DAL etc.
+   → Rebuild: Build → Rebuild Solution
+
+❌ Build errors after copying files
+   → Right-click project → Properties → check Target Framework matches your .NET version
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Good luck on your defense! 🎓
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
